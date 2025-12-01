@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff">
+  <title>RAYAN TV PRO</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="author" content="rayan tv">
+  <meta name="description" content="مشاهدة القنوات، بث مباشر، قنوات العالم، قنوات فضائية، الأفلام، المسلسلات، ...">
+  <meta name="keywords" content="HTML, meta, تحسين محركات البحث, SEO, مثال">
+  <meta name="theme-color" content="#BE4A4A">
+  <meta property="og:title" content="rayan tv">
+  <meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjxlegowTV89qwUU7M4lVGBNINmWC_NZNRPnOXiO5-NC4uwRGL-iRM-83pH3w38eSASAbtgllAJ6sRp9dc860OCI0eElbhp2poE1tBafj00AloDlXUxDWOHdC96naxNnoowvcyiVUxhxsaIzGgl_gFlnZRxX6Af3bSXCDqwVtkzgN4c/s320/S5.png">
+  <meta property="og:url" content="https://example.com">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjxlegowTV89qwUU7M4lVGBNINmWC_NZNRPnOXiO5-NC4uwRGL-iRM-83pH3w38eSASAbtgllAJ6sRp9dc860OCI0eElbhp2poE1tBafj00AloDlXUxDWOHdC96naxNnoowvcyiVUxhxsaIzPVPUwCEr33OZ5IaGgl_gFlnZRxX6Af3bSXCDqwVtkzgN4c/s320/S5.png">
+    
+<style>
+    /* ----------------------------------------------------- */
+    /* --- إعدادات عامة ومحسّنة (باقي CSS) --- */
+    /* ----------------------------------------------------- */
+
+    html, body {
+      background-size: 160px;
+      background-repeat: repeat;
+      background-attachment: fixed;
+      box-sizing: border-box;
+      -webkit-user-select: none; 
+      -moz-user-select: none;    
+      -ms-user-select: none;     
+      user-select: none;         
+      background: var(--bg-color);
+      color: var(--text-color, #9D0F0F); 
+      font-family: "Amiri", "Arial", sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      overflow-x: hidden;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.dark-mode {
+        --bg-color: #121212; 
+        --text-color: #ecf0f1;
+        --card-bg: #1e1e1e; 
+        --card-shadow: 0 4px 12px rgba(0,0,0,0.4); 
+        --border-color: #e74c3c; 
+        --header-color: #000000;
+        --secondary-text: #b0b0b0;
+    }
+
+    body:not(.dark-mode) {
+        --bg-color: #f0f2f5;
+        --text-color: #1a1a1a;
+        --card-bg: #fff;
+        --card-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        --border-color: #BE4A4A;
+        --header-color: #BE4A4A;
+        --secondary-text: #666;
+    }
+    
+    .highlight-color { color: #e74c3c; } 
+    .primary-bg { background-color: #e74c3c; }
+
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 55px;
+      background-color: var(--header-color); 
+      border-bottom: 2px solid var(--border-color); 
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 15px;
+      box-sizing: border-box;
+      color: #fff;
+    }
+
+    .header .title {
+      font-size: 19px;
+      font-weight: 500;
+      color: #fff; 
+      flex-grow: 8;
+      text-align: left;
+      padding-right: 10px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+    
+    .header button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      transition: transform 0.2s;
+    }
+
+    .header button:hover {
+        transform: scale(1.1);
+    }
+    
+    .header i {
+        color: #fff; 
+        font-size: 20px;
+    }
+    
+    .search-bar-container {
+        display: none;
+        width: 100%;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .search-bar-container button {
+        color: #fff;
+        font-size: 24px;
+    }
+    
+    .search-input {
+        flex-grow: 1;
+        padding: 8px 12px;
+        border-radius: 20px;
+        border: 1px solid #ddd;
+        background: var(--card-bg);
+        color: var(--text-color);
+        font-size: 14px;
+        outline: none;
+        text-align: right;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      top: 55px; 
+      left: 0;
+      width: 100%;
+      height: 65px;
+      background-color: var(--header-color); 
+      border-bottom: 1px solid var(--border-color); 
+      border-top: 1px solid var(--border-color); 
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .bottom-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 12px; 
+      color: #FFFFFF; 
+      opacity: 0.8;
+      cursor: pointer;
+      width: 20%;
+      transition: all 0.2s;
+      position: relative; 
+    }
+    
+    .item-count {
+        font-size: 9px;
+        font-weight: 700;
+        background: #FFEB3B; 
+        color: #111;
+        padding: 1px 4px;
+        border-radius: 3px;
+        position: absolute;
+        top: 2px;
+        right: 15px; 
+    }
+    
+    .bottom-nav-item:hover {
+        opacity: 1;
+    }
+
+    .bottom-nav-item.active { 
+      color: #FFEB3B; 
+      font-weight: 700; 
+      transform: scale(1.05);
+      opacity: 1;
+    }
+
+    .bottom-nav-item i {
+        font-size: 22px;
+        margin-bottom: 3px;
+    }
+    
+    .bottom-nav-item.active i {
+        color: #FFEB3B;
+    }
+
+    .main {
+      margin-top: 130px; 
+      margin-bottom: 80px;
+      padding: 10px;
+      min-height: 80vh;
+    }
+
+    .category-item {
+      background: var(--card-bg);
+      color: var(--text-color);
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--card-shadow);
+      transition: all 0.2s ease;
+      text-align: center;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--border-color); 
+      margin-bottom: 12px;
+    }
+
+    .category-item:hover {
+      background-color: var(--bg-color);
+      transform: translateY(-2px);
+      border-color: #FFEB3B; 
+    }
+
+    .cat-count {
+        background-color: #BE4A4A; 
+        color: #fff; 
+        font-size: 14px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 5px;
+        border: 1px solid #fff; 
+    }
+    
+    body.dark-mode .cat-count {
+        background-color: #FFEB3B;
+        color: #111;
+        border-color: #111;
+    }
+
+    .category-item::after {
+      content: '›';
+      font-size: 24px;
+      color: var(--border-color);
+      font-weight: 900;
+    }
+    
+    .content-item {
+        border-color: var(--border-color);
+    }
+    
+    .content-item:hover {
+      border-color: #FFEB3B; 
+    }
+    
+    .match-item {
+        background: var(--card-bg);
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: var(--card-shadow);
+        border: 1px solid var(--border-color);
+        margin-bottom: 10px;
+        text-align: right;
+        transition: all 0.2s;
+        cursor: pointer;
+    }
+    
+    .match-item:hover {
+        background-color: var(--bg-color);
+        transform: translateY(-2px);
+        border-color: #FFEB3B;
+    }
+    
+    .match-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        color: var(--secondary-text);
+        margin-bottom: 5px;
+    }
+    
+    .match-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .match-teams {
+        flex-grow: 1;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text-color);
+    }
+    
+    .match-channel {
+        background-color: #e74c3c;
+        color: #fff;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    /* ----------------------------------------------------- */
+    /* --- المشغل الجديد (New Player Styles) --- */
+    /* ----------------------------------------------------- */
+    .player-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #000;
+      z-index: 2000;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden; 
+    }
+
+    #videoPlayer {
+        width: 100vw; 
+        height: 100vh;
+        object-fit: contain;
+        outline: none; 
+        background-color: #000;
+    }
+    
+    /* 🌟 إضافة طبقة شفافة لاستقبال اللمسات 🌟 */
+    .touch-surface {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2002; /* أعلى من كل العناصر الأخرى */
+        cursor: pointer;
+    }
+
+    /* 1. شريط التحكم العلوي */
+    .player-header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 50px;
+        background: linear-gradient(to top, rgba(0,0,0,0), rgba(0,0,0,0.5)); 
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 10px;
+        box-sizing: border-box;
+        z-index: 2003; /* أعلى من طبقة اللمس */
+        color: #fff;
+        transition: opacity 0.3s; /* لتأثير الإخفاء */
+    }
+    
+    .player-header button, .player-header i {
+        background: none;
+        border: none;
+        color: #fff;
+        font-size: 22px;
+        padding: 5px;
+        cursor: pointer;
+        opacity: 0.9;
+        transition: opacity 0.2s;
+    }
+    
+    .player-header .left-controls, .player-header .right-controls {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+    
+    /* 2. شريط التحكم الجانبي */
+    .side-controls {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        z-index: 2003; /* أعلى من طبقة اللمس */
+        color: #fff;
+        padding: 10px 0;
+        transition: opacity 0.3s; /* لتأثير الإخفاء */
+    }
+    
+    .left-side-controls {
+        left: 10px;
+    }
+
+    .slider-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transform: rotate(270deg); 
+        width: 150px; 
+        transform-origin: 75px 75px; 
+        position: absolute;
+        right: -55px; 
+        top: 50%;
+    }
+    
+    .right-side-controls {
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .slider-icon {
+        transform: rotate(90deg); 
+        font-size: 20px;
+        margin-bottom: 5px;
+    }
+
+    .volume-slider, .brightness-slider {
+        -webkit-appearance: none;
+        width: 100px; 
+        height: 4px;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        opacity: 0.9;
+    }
+
+    .volume-slider::-webkit-slider-thumb, .brightness-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background: #e74c3c; 
+        cursor: pointer;
+    }
+    
+    /* 3. شريط التحكم الوسطى */
+    .center-controls {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        z-index: 2003; /* أعلى من طبقة اللمس */
+        transition: opacity 0.3s; /* لتأثير الإخفاء */
+    }
+    
+    .center-controls button {
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        color: #fff;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        font-size: 28px;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.2s;
+    }
+    
+    .center-controls button:hover {
+        background: rgba(0, 0, 0, 0.6);
+        transform: scale(1.05);
+    }
+    
+    .center-controls i.fa-pause, .center-controls i.fa-play {
+        position: relative;
+        left: 2px;
+    }
+    
+    /* 4. شريط التحكم السفلي الجديد */
+    .player-footer {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: auto; 
+        background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0));
+        padding: 0 10px 5px 10px; 
+        box-sizing: border-box;
+        z-index: 2003; /* أعلى من طبقة اللمس */
+        color: #fff;
+        font-size: 13px;
+        display: flex;
+        flex-direction: column; 
+        transition: opacity 0.3s; /* لتأثير الإخفاء */
+    }
+    
+    /* 🌟 فئة الإخفاء 🌟 */
+    .hide-controls {
+        opacity: 0 !important;
+        pointer-events: none; /* لمنع التفاعل مع العناصر المخفية */
+    }
+
+    .footer-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        height: 40px;
+    }
+
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding-top: 5px; 
+    }
+    
+    .player-footer .channel-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .player-footer .channel-logo {
+        width: 25px;
+        height: 25px;
+        object-fit: contain;
+        border-radius: 3px;
+        background: #fff;
+        padding: 2px;
+    }
+    
+    .player-footer .status-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .live-indicator {
+        background-color: #e74c3c;
+        color: #fff;
+        padding: 2px 5px;
+        border-radius: 3px;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 11px;
+    }
+    
+    /* شريط التقدم */
+    .progress-bar-container {
+        width: 100%;
+        height: 5px;
+        background: rgba(255, 255, 255, 0.3);
+        margin-bottom: 5px;
+        position: relative;
+        cursor: pointer;
+    }
+
+    .progress-bar {
+        height: 100%;
+        width: 0%; 
+        background: #e74c3c; 
+    }
+    
+    .footer-right-controls button {
+        background: none;
+        border: none;
+        color: #fff;
+        font-size: 18px; 
+        padding: 5px;
+        cursor: pointer;
+        opacity: 0.9;
+        transition: opacity 0.2s;
+    }
+
+    /* ----------------------------------------------------- */
+    /* --- نهاية المشغل الجديد --- */
+    /* ----------------------------------------------------- */
+    
+    /* CSS الأصلي المتبقي بدون تغيير يذكر */
+    .header-normal { display: flex; width: 100%; align-items: center; justify-content: space-between; }
+    .header-actions { display: flex; gap: 6px; }
+    .main { margin-top: 130px; margin-bottom: 80px; padding: 10px; min-height: 80vh; }
+    .categories-container { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 100%; margin: 0 auto; }
+    .cat-info { display: flex; align-items: center; gap: 10px; }
+    .content-container { display: none; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .content-item { position: relative; width: 110px; height: 165px; background-color: var(--card-bg); border-radius: 10px; box-shadow: var(--card-shadow); display: flex; flex-direction: column; justify-content: flex-start; align-items: center; cursor: pointer; border: 1px solid var(--border-color); transition: transform 0.2s; padding: 5px; padding-top: 10px; }
+    .content-item img { width: 90px; height: 105px; object-fit: cover; border-radius: 6px; margin-bottom: 8px; }
+    .content-item.is-channel img { object-fit: contain; height: 60px; width: 70px; margin-top: 20px; }
+    .content-item span { display: block; font-size: 11px; color: var(--text-color); text-align: center; line-height: 1.3; max-height: 32px; overflow: hidden; width: 100%; font-weight: 500; }
+    .section-separator { width: 100%; text-align: right; margin: 15px 0 5px 0; padding-bottom: 5px; border-bottom: 2px solid #e74c3c; font-weight: 700; color: #e74c3c; padding-right: 10px; }
+    .episodes-container { display: none; flex-direction: column; width: 100%; max-width: 600px; margin: 0 auto; gap: 10px; }
+    .season-header { text-align: right; font-size: 22px; font-weight: 700; color: var(--text-color); margin-top: 20px; margin-bottom: 10px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; width: 100%; padding-right: 10px; }
+    .episode-item { background: var(--card-bg); padding: 15px; border-radius: 8px; display: flex; align-items: center; gap: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); cursor: pointer; border: 1px solid var(--border-color); transition: background 0.2s; text-align: right; }
+    .episode-item:hover { background-color: var(--bg-color); }
+    .play-icon { width: 30px; height: 30px; background: #e74c3c; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .play-icon::after { content: '▶'; color: #fff; font-size: 12px; margin-left: 2px; }
+    .episode-info { flex-grow: 1; text-align: right; }
+    .episode-title { font-size: 14px; font-weight: 600; color: var(--text-color); margin-bottom: 4px; }
+    .episode-meta { font-size: 11px; color: var(--secondary-text); }
+    .loading-msg { margin-top: 50px; color: var(--text-color); font-size: 14px; display: none; }
+    span i{ position: relative; right: 0; font-size: 24px; cursor: pointer; color: #FFFFFF; top: 0; margin: 5px; filter: invert(1) grayscale(100%); opacity: 0.7; transition: all 0.2s; }
+    .sidebar { height: 100%; width: 0; position: fixed; top: 0; right: 0; background-color: #fff; overflow-x: hidden; transition: 0.5s; padding-top: 0px; z-index: 1009; }
+    .sidebar .close-btn { position: absolute; top: 10px; left: 5px; font-size: 29px; color: white; cursor: pointer; width: 40px; height: 40px; background: linear-gradient(45deg, #ff4b2b, #ff416c); border: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); transition: transform 0.3s, box-shadow 0.3s; }
+    .sidebar .close-btn:hover { transform: scale(1.1); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5); background: linear-gradient(45deg, #ff416c, #ff4b2b); }
+    .sidebar.open { right: 5px; }
+    .sidebar .logo { display: flex; justify-content: center; align-items: center; height: 100px; padding: 0; margin: 0; background-color: #D3C566; border-bottom: 1px solid #ccc; flex-direction: column; } /* تعديل flex-direction */
+
+    /* 🔔 تنسيق تاريخ الانتهاء 🔔 */
+    .sidebar .expiry-info {
+        font-size: 18px;
+        font-weight: 700;
+        color: #000000; 
+        margin-top: 0px;
+        padding: 0px;
+        background: #FFFFFF;
+        border-radius: 5px;
+    }
+    .sidebar .expiry-info span {
+        color: #E60000;
+        font-weight: normal;
+    }
+    
+    .sidebar ul { list-style: none; padding: 0; margin-bottom: 20px; flex: 1; overflow-y: auto; }
+    .sidebar ul li { position: relative; top: 0; border-bottom: 1px solid #8bf4ff; margin: 0; padding: 0; display: flex; align-items: center; }
+    .sidebar ul li a { display: flex; align-items: center; justify-content: flex-start; margin: 0px; padding: 0px; width: 100%; font-size: 10px; text-decoration: none; color: #111; }
+    .sidebar ul li a i{ margin:5px; padding:5px; font-size:22px; color: #FF0000; }
+    .sidebar ul li a:hover { background: #ccc; color: #007d92; }
+    .sidebar .close-btn { position: absolute; top: 0; right: 25px; font-size: 36px; margin-right: 50px; }
+    .overlay { position: fixed; display: none; width: 100%; height: 100%; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.5); z-index: 1001; cursor: pointer; }
+    footer { display: flex; justify-content: center; align-items: center; position: absolute; bottom: 0; left: 0; width: 100%; height: 30px; text-align: center; padding: 7px; font-size: 12px; background-color: rgba(0, 0, 0, 0.8); color: #ffffffcc; box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2); z-index: 1000; }
+    .sidebar footer span { color: #0094f3; }
+    
+    .header-actions.extra-actions button {
+        display: block; 
+    }
+    .header-actions.extra-actions.hidden button {
+        display: none !important; 
+    }
+    
+    .match-container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-normal" id="headerNormal">
+        <div class="header-actions">
+             <button class="back-button" id="back-button" onclick="history.back()" style="display: none;">
+                <i class="fas fa-chevron-left"></i> 
+            </button>
+        </div>
+        <div class="title" id="header-title">RAYAN TV PRO</div>
+        <div class="header-actions extra-actions" id="extra-actions"> 
+            <button class="reload-button" onclick="reloadPage()">
+                <i class="fas fa-redo-alt"></i>
+            </button>
+             <button class="mode-toggle" id="mode-toggle" onclick="toggleDarkMode()">
+                <i id="mode-icon" class="fas fa-moon"></i>
+            </button>
+            <button class="search" onclick="toggleSearch(true)">
+                <i class="fas fa-search"></i>
+            </button>
+            <div class="header-actions" onclick="openNav()">
+                 <button class="menu-icon"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="search-bar-container" id="searchContainer">
+        <button onclick="toggleSearch(false)">✕</button>
+        <input type="text" id="searchInput" class="search-input" placeholder="ابحث هنا..." onkeyup="handleSearch()">
+    </div>
+  </div>
+
+  <div class="bottom-nav" id="bottomNav">
+    <div class="bottom-nav-item active" id="nav-live" onclick="switchMode('live')">
+        <i class="fas fa-tv"></i>
+        <span>القنوات</span>
+        <span class="item-count" id="count-live">0</span>
+    </div>
+    <div class="bottom-nav-item" id="nav-movie" onclick="switchMode('movie')">
+        <i class="fas fa-film"></i>
+        <span>الأفلام</span>
+        <span class="item-count" id="count-movie">0</span>
+    </div>
+    <div class="bottom-nav-item" id="nav-series" onclick="switchMode('series')">
+        <i class="fas fa-video"></i>
+        <span>المسلسلات</span>
+        <span class="item-count" id="count-series">0</span>
+    </div>
+    <div class="bottom-nav-item" id="nav-matches" onclick="switchMode('matches')">
+        <i class="fas fa-futbol"></i>
+        <span>المباريات اليوم</span>
+        </div>
+  </div>
+
+  <div class="main">
+    <div id="loading" class="loading-msg">جاري التحميل...</div>
+    <div class="categories-container" id="categories"></div>
+    <div class="content-container" id="content-list"></div>
+    <div class="episodes-container" id="episodes-list"></div>
+    <div class="match-container" id="matches-list" style="display:none;"></div>
+  </div>
+
+  <div class="player-overlay" id="playerOverlay">
+    
+    <div class="player-header" id="playerHeader">
+        <div class="left-controls">
+            <button class="close-player-btn" onclick="history.back()">
+                 <i class="fas fa-arrow-left"></i>
+            </button>
+        </div>
+        
+        <div class="right-controls">
+        </div>
+    </div>
+    
+    <div class="right-side-controls" id="rightSideControls">
+        <div class="slider-container" style="top: 20%;">
+            <i class="fas fa-volume-up slider-icon" style="transform: rotate(90deg);"></i>
+            <input type="range" min="0" max="100" value="70" class="volume-slider" id="volumeSlider" oninput="setVolume(this.value)">
+        </div>
+        
+        <div class="slider-container" style="top: 80%;">
+             <i class="fas fa-sun slider-icon" style="transform: rotate(90deg);"></i>
+             <input type="range" min="0" max="100" value="50" class="brightness-slider" id="brightnessSlider" oninput="setBrightness(this.value)">
+        </div>
+    </div>
+    
+    <video id="videoPlayer"  autoplay playsinline poster="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjY7xfHUViKu1040Y6jskocjHuTAUrxRiR4RwFwp6bmhs9p3F5vwNtENCTjpwMvm9uxaZar_wLD6RjZKLcyhmoz7MZBmgLOUS6ztMN37Mfj4ArNv_zODmPceWyX_rB8Q1jnDAiwoQzvqAUacDxZH74k_MYmFctxU4K2t8dg46T40XH9b9RE3kHnN5qj6Bk/s1024/Picsart_25-11-30_17-23-17-029.jpg"></video>
+    
+    <div class="center-controls" id="centerControls">
+        <button title="القناة السابقة" onclick="prevChannel()">
+             <i class="fas fa-backward"></i>
+        </button>
+        
+        <button id="play-pause-btn" onclick="togglePlayPause()">
+            <i class="fas fa-pause"></i>
+        </button>
+        
+        <button title="القناة التالية" onclick="nextChannel()">
+             <i class="fas fa-forward"></i>
+        </button>
+    </div>
+    
+    <div class="player-footer" id="playerFooter">
+        
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="footer-top">
+            <div class="channel-info" id="footer-channel-info">
+                <img id="channel-logo" class="channel-logo" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjY7xfHUViKu1040Y6jskocjHuTAUrxRiR4RwFwp6bmhs9p3F5vwNtENCTjpwMvm9uxaZar_wLD6RjZKLcyhmoz7MZBmgLOUS6ztMN37Mfj4ArNv_zODmPceWyX_rB8Q1jnDAiwoQzvqAUacDxZH74k_MYmFctxU4K2t8dg46T40XH9b9RE3kHnN5qj6Bk/s1024/Picsart_25-11-30_17-23-17-029.jpg" alt="Logo">
+                <span id="channel-name">القناة/المحتوى غير معروف</span>
+            </div>
+            
+            <div class="status-info">
+                <span class="live-indicator">LIVE</span>
+                <span id="stream-resolution"></span>
+                <span id="playback-time">00:00:00 / 00:00:00</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="touch-surface" onclick="toggleControlsVisibility()"></div>
+    
+  </div>
+    
+ <div class="sidebar" id="mySidebar">
+        <div class="logo">
+            <h2>RAYAN TV PRO</h2>
+
+        </div>
+<ul>
+    <li><a href="#"><i style="color:lightblue" class="fa-solid fa-earth"></i><h3> Website</h3></a></li>
+    <li><a href="#"><i style="color: #3b5998;" class="fab fa-facebook"></i><h3> Facebook</h3></a></li>
+    <li><a href="#"><i style="color: #25D366" class="fab fa-whatsapp"></i><h3> WhatsApp</h3></a></li>
+    <li><a href="#"><i class="fab fa-youtube"></i><h3> YouTube</h3></a></li>
+    <li><a href="#"><i style="color: #111111; filter: drop-shadow(-1px -1px 0 #24f6f0) contrast(120%) brightness(100%); z-index: -1;" class="fab fa-tiktok"></i><h3> TikTok</h3></a></li>
+    <li><a href="#"><i style="color:#229ED9" class="fab fa-telegram"></i><h3> Telegram</h3></a></li>
+    <li id="shareButton"><a href="#"><i class="fas fa-share-alt"></i><h3> Share Apps</h3></a></li>
+    <li><a href="#"><i class="fa-solid fa-envelope"></i><h3> Contact</h3></a></li>
+    <li><a href="terms.html"><i class="fa-solid fa-file-contract"></i><h3> شروط الاستخدام</h3></a></li>
+    <li><a href="privacy.html"><i class="fa-solid fa-shield"></i><h3>سياسة الخصوصية </h3></a></li>
+                <li><div class="expiry-info">
+                 <p>انتهاء السيرفر: <span id="expiry-date-span">جاري التحميل...</span></p>
+            </div></li>
+</ul>
+    </div>
+
+<div id="myOverlay" class="overlay" onclick="closeNav()"></div>
+<script>
+    // --- إعدادات السيرفر (لم يتم تغييرها) ---
+    const API_URL = 'http://teratv.info';
+    const USERNAME = 'M89754etty';
+    const PASSWORD = 'H76533ettfg';
+    
+    // **2. متغير الصورة المصغرة الافتراضية**
+    const DEFAULT_POSTER_IMAGE = 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjY7xfHUViKu1040Y6jskocjHuTAUrxRiR4RwFwp6bmhs9p3F5vwNtENCTjpwMvm9uxaZar_wLD6RjZKLcyhmoz7MZBmgLOUS6ztMN37Mfj4ArNv_zODmPceWyX_rB8Q1jnDAiwoQzvqAUacDxZH74k_MYmFctxU4K2t8dg46T40XH9b9RE3kHnN5qj6Bk/s1024/Picsart_25-11-30_17-23-17-029.jpg';
+    
+    // --- متغيرات الحالة ---
+    let currentMode = 'live'; 
+    let currentView = 'categories'; 
+    let lastCategoryName = ''; 
+    let hls = null;
+    let currentStreamId = null; 
+    let controlsTimeout = null; // 🌟 مؤقت إخفاء عناصر التحكم 🌟
+    
+    let allDataCache = { live: [], movie: [], series: [] };
+    let categoryCounts = { live: {}, movie: {}, series: {} };
+    let isDataLoaded = { live: false, movie: false, series: false, matches: false }; 
+
+    // عناصر الصفحة
+    const body = document.body;
+    const categoriesDiv = document.getElementById('categories');
+    const contentDiv = document.getElementById('content-list');
+    const episodesDiv = document.getElementById('episodes-list');
+    const matchesDiv = document.getElementById('matches-list'); 
+    const titleDiv = document.getElementById('header-title');
+    const backBtn = document.getElementById('back-button');
+    const loadingDiv = document.getElementById('loading');
+    const playerOverlay = document.getElementById('playerOverlay');
+    const videoPlayer = document.getElementById('videoPlayer');
+    
+    const headerNormal = document.getElementById('headerNormal');
+    const searchContainer = document.getElementById('searchContainer');
+    const searchInput = document.getElementById('searchInput');
+    const modeIcon = document.getElementById('mode-icon');
+    
+    const sidebar = document.getElementById('mySidebar');
+    const bottomNav = document.getElementById('bottomNav');
+    const extraActions = document.getElementById('extra-actions');
+    
+    // 🔔 عنصر تاريخ الانتهاء الجديد 🔔
+    const expiryDateSpan = document.getElementById('expiry-date-span');
+    
+    // عناصر التحكم الجديدة في المشغل
+    const playPauseBtn = document.getElementById('play-pause-btn');
+    const volumeSlider = document.getElementById('volumeSlider');
+    const brightnessSlider = document.getElementById('brightnessSlider'); 
+    const channelNameEl = document.getElementById('channel-name');
+    const channelLogo = document.getElementById('channel-logo');
+    const streamResolutionEl = document.getElementById('stream-resolution');
+    const progressBar = document.getElementById('progressBar');
+    const playbackTimeEl = document.getElementById('playback-time');
+
+    // 🌟 عناصر التحكم التي سيتم إخفاؤها/إظهارها 🌟
+    const playerHeader = document.getElementById('playerHeader');
+    const rightSideControls = document.getElementById('rightSideControls');
+    const centerControls = document.getElementById('centerControls');
+    const playerFooter = document.getElementById('playerFooter');
+
+    // **الدالة الجديدة: التمرير للأعلى**
+    function scrollToTop() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth' 
+        });
+    }
+
+    // 🔔 دالة وهمية للأيقونات الجديدة 🔔
+    function placeholderFunction(featureName) {
+         alert(`وظيفة "${featureName}" غير مفعلة في هذا الإصدار حالياً.`);
+    }
+
+    // 🔔 دالة تحديث الوقت وشريط التقدم 🔔
+    function updateProgress() {
+        if (!videoPlayer.duration || videoPlayer.paused || videoPlayer.ended) { // توقف عن تحديث الوقت إذا كان البث المباشر
+            if (currentMode !== 'live' && currentMode !== 'matches') {
+                 progressBar.style.width = '0%';
+                 playbackTimeEl.textContent = '00:00:00 / 00:00:00';
+            }
+            return;
+        }
+
+        const currentTime = videoPlayer.currentTime;
+        const duration = videoPlayer.duration;
+        const progressPercent = (currentTime / duration) * 100;
+        progressBar.style.width = `${progressPercent}%`;
+
+        // تنسيق الوقت
+        const formatTime = (time) => {
+            const h = Math.floor(time / 3600);
+            const m = Math.floor((time % 3600) / 60);
+            const s = Math.floor(time % 60);
+            return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        };
+
+        const currentTimeFormatted = formatTime(currentTime);
+        const durationFormatted = formatTime(duration);
+
+        playbackTimeEl.textContent = `${currentTimeFormatted} / ${durationFormatted}`;
+    }
+    
+    // إضافة مستمع تحديث الوقت
+    videoPlayer.addEventListener('timeupdate', updateProgress);
+    // لإظهار الوقت الإجمالي عند تحميل البيانات
+    videoPlayer.addEventListener('loadedmetadata', updateProgress);
+
+    // 🌟 دالة إظهار/إخفاء عناصر التحكم 🌟
+    function showControls() {
+        playerHeader.classList.remove('hide-controls');
+        rightSideControls.classList.remove('hide-controls');
+        centerControls.classList.remove('hide-controls');
+        playerFooter.classList.remove('hide-controls');
+        
+        // مسح المؤقت القديم وتعيين مؤقت جديد للإخفاء التلقائي
+        if (controlsTimeout) clearTimeout(controlsTimeout);
+        controlsTimeout = setTimeout(hideControls, 5000); // 5 ثواني
+    }
+
+    function hideControls() {
+        if (videoPlayer.paused) return; // لا تخفي إذا كان متوقفاً
+        
+        playerHeader.classList.add('hide-controls');
+        rightSideControls.classList.add('hide-controls');
+        centerControls.classList.add('hide-controls');
+        playerFooter.classList.add('hide-controls');
+        
+        if (controlsTimeout) clearTimeout(controlsTimeout);
+        controlsTimeout = null;
+    }
+
+    function toggleControlsVisibility() {
+        if (playerHeader.classList.contains('hide-controls')) {
+            showControls();
+        } else {
+            hideControls();
+        }
+    }
+
+
+    function cleanName(originalName) {
+        if (!originalName) return "No Name";
+        let newName = originalName;
+        newName = newName.replace(/\|AR\||\|FR\||\[HD\]|\|HD\||\(BACKUP\)/g, "",);
+        newName = newName.replace(/_/g, " ");
+        return newName.trim();
+    }
+    
+    function updateCountsInNav() {
+        const liveCount = allDataCache.live.length || 0;
+        const movieCount = allDataCache.movie.length || 0;
+        const seriesCount = allDataCache.series.length || 0;
+        
+        const countLiveEl = document.getElementById('count-live');
+        const countMovieEl = document.getElementById('count-movie');
+        const countSeriesEl = document.getElementById('count-series');
+
+        if (countLiveEl) countLiveEl.textContent = liveCount > 0 ? liveCount : 0;
+        if (countMovieEl) countMovieEl.textContent = movieCount > 0 ? movieCount : 0;
+        if (countSeriesEl) countSeriesEl.textContent = seriesCount > 0 ? seriesCount : 0;
+    }
+
+    // 🔔 الدالة الجديدة لجلب وعرض تاريخ الانتهاء 🔔
+    async function fetchUserInfo() {
+        const url = `${API_URL}/player_api.php?username=${USERNAME}&password=${PASSWORD}&action=get_user_info`;
+        try {
+            const response = await fetch(url);
+            const data = await response.json();
+            
+            if (data && data.user_info && data.user_info.exp_date && data.user_info.exp_date !== "0") {
+                const expTimestamp = parseInt(data.user_info.exp_date) * 1000;
+                const expiryDate = new Date(expTimestamp);
+                
+                // تنسيق التاريخ ليكون مقروءًا (مثال: 2025/11/30)
+                const formattedDate = expiryDate.toLocaleDateString('fr-EG', {
+                    year: 'numeric',
+                    month: 'numeric',
+                    day: 'numeric'
+                });
+                
+                expiryDateSpan.textContent = formattedDate;
+                
+            } else if (data && data.user_info && data.user_info.exp_date === "0") {
+                expiryDateSpan.textContent = "غير محدد (مفعل دائمًا)";
+            } else {
+                expiryDateSpan.textContent = "خطأ في جلب البيانات";
+            }
+        } catch (error) {
+            console.error("Error fetching user info:", error);
+            expiryDateSpan.textContent = "خطأ في الاتصال بالسيرفر";
+        }
+    }
+
+    // --- وظائف عامة ---
+    function reloadPage() {
+        isDataLoaded = { live: false, movie: false, series: false, matches: false }; 
+        switchMode(currentMode);
+        fetchUserInfo(); // 🔔 تحديث معلومات المستخدم 🔔
+    }
+
+    function toggleDarkMode() {
+        body.classList.toggle('dark-mode');
+        const isDarkMode = body.classList.contains('dark-mode');
+        
+        if (isDarkMode) {
+            modeIcon.classList.remove('fa-sun');
+            modeIcon.classList.add('fa-moon');
+            localStorage.setItem('rayan_mode', 'dark');
+        } else {
+            modeIcon.classList.remove('fa-moon');
+            modeIcon.classList.add('fa-sun');
+            localStorage.setItem('rayan_mode', 'light');
+        }
+    }
+
+    function applySavedMode() {
+        const savedMode = localStorage.getItem('rayan_mode');
+        if (savedMode === 'dark') {
+            body.classList.add('dark-mode');
+            modeIcon.classList.remove('fa-sun');
+            modeIcon.classList.add('fa-moon'); 
+        } else {
+             modeIcon.classList.remove('fa-moon');
+             modeIcon.classList.add('fa-sun');
+        }
+    }
+
+    function toggleSearch(show) {
+        if (show) {
+            updateHistoryState('search', 'Search');
+            
+            headerNormal.style.display = 'none';
+            searchContainer.style.display = 'flex';
+            searchInput.focus();
+            
+            categoriesDiv.style.display = 'none';
+            contentDiv.style.display = 'flex';
+            episodesDiv.style.display = 'none';
+            matchesDiv.style.display = 'none'; 
+            
+            contentDiv.innerHTML = '<p style="width:100%; margin-top:20px; color:#999;">اكتب للبحث...</p>';
+            currentView = 'search';
+            backBtn.style.display = 'block';
+            bottomNav.style.display = 'none'; 
+            closeNav(); 
+            
+            scrollToTop(); // التمرير للأعلى عند فتح البحث
+
+        } else {
+            headerNormal.style.display = 'flex';
+            searchContainer.style.display = 'none';
+            searchInput.value = '';
+            
+            // يتم الرجوع إلى وضع الفئات/المباريات الافتراضي
+            if (currentMode === 'matches') { 
+                showTodayMatchesView();
+            } else {
+                resetToCategories();
+            }
+        }
+    }
+
+    function handleSearch() {
+        const query = searchInput.value.toLowerCase();
+        
+        let dataList = [];
+        if (currentMode !== 'matches') { 
+             dataList = allDataCache[currentMode];
+        }
+        
+        if (!dataList || dataList.length === 0) {
+            contentDiv.innerHTML = '<p>لا توجد بيانات للبحث</p>';
+            return;
+        }
+
+        if (query.length < 2) {
+            contentDiv.innerHTML = '<p style="width:100%; margin-top:20px; color:#999;">أدخل حرفين على الأقل</p>';
+            return;
+        }
+
+        const results = dataList.filter(item => {
+            const name = (item.name || "").toLowerCase();
+            return name.includes(query);
+        });
+
+        contentDiv.innerHTML = '';
+        if (results.length > 0) {
+            results.slice(0, 50).forEach(item => {
+                let type = currentMode;
+                createContentItem(item, type);
+            });
+        } else {
+            contentDiv.innerHTML = '<p style="width:100%; margin-top:20px;">لا توجد نتائج</p>';
+        }
+    }
+
+    function createContentItem(item, explicitMode = null) {
+        const mode = explicitMode || currentMode;
+
+        const el = document.createElement('div');
+        el.className = mode === 'live' ? 'content-item is-channel' : 'content-item';
+
+        let name, icon, id, ext;
+        if (mode === 'series') {
+            name = item.name;
+            icon = item.cover ? item.cover : DEFAULT_POSTER_IMAGE;
+            id = item.series_id;
+        } else {
+            name = item.name;
+            icon = item.stream_icon ? item.stream_icon : DEFAULT_POSTER_IMAGE;
+            id = item.stream_id;
+            ext = item.container_extension;
+        }
+        
+        
+        el.innerHTML = `
+            <img src="${icon}" alt="${cleanName(name)}" onerror="this.src='https://cdn-icons-png.flaticon.com/128/4240/4240150.png'">
+            <span>${cleanName(name)}</span>
+        `;
+
+
+        if (mode === 'series') {
+            el.onclick = () => {
+                if(currentView === 'search') {
+                    headerNormal.style.display = 'flex';
+                    searchContainer.style.display = 'none';
+                }
+                fetchSeriesEpisodes(id, name);
+            };
+        } else {
+            el.onclick = () => openPlayer(id, ext, mode);
+        }
+        contentDiv.appendChild(el);
+    }
+
+    function switchMode(mode) {
+        if (currentMode === mode && currentView === 'matches' && mode === 'matches') {
+            return; 
+        }
+        
+        if (currentMode === mode && currentView === 'categories' && mode !== 'matches' && isDataLoaded[mode]) {
+            return;
+        }
+
+        if (currentView === 'search') toggleSearch(false);
+
+        currentMode = mode;
+        
+        document.querySelectorAll('.bottom-nav-item').forEach(el => el.classList.remove('active'));
+        document.getElementById(`nav-${mode}`).classList.add('active');
+        
+        if (mode === 'matches') { 
+            showTodayMatchesView();
+            updateHistoryState('matches', 'Today\'s Matches');
+        } else {
+            resetToCategories();
+            titleDiv.textContent = 'RAYAN TV PRO';
+            updateHistoryState('categories', mode);
+
+            fetchCategories();
+        }
+        
+        scrollToTop(); // **التعديل هنا:** التمرير للأعلى عند تبديل الوضع
+    }
+    
+    async function showTodayMatchesView() {
+        categoriesDiv.style.display = 'none';
+        contentDiv.style.display = 'none';
+        episodesDiv.style.display = 'none';
+        matchesDiv.style.display = 'flex';
+        
+        bottomNav.style.display = 'flex';
+        extraActions.classList.remove('hidden');
+        closeNav(); 
+        
+        backBtn.style.display = 'none';
+        currentView = 'matches';
+        titleDiv.textContent = 'المباريات اليوم - البث المباشر';
+        matchesDiv.innerHTML = '';
+        loadingDiv.style.display = 'block';
+        loadingDiv.textContent = "جاري جلب المباريات المباشرة...";
+        
+        scrollToTop(); // **التعديل هنا:** التمرير للأعلى عند عرض المباريات
+        
+        const url = `${API_URL}/player_api.php?username=${USERNAME}&password=${PASSWORD}&action=get_short_epg`; 
+        
+        try {
+            const response = await fetch(url);
+            const data = await response.json();
+            loadingDiv.style.display = 'none';
+            
+            const matchKeywords = ["مباراة", "كورة", "دوري", "كأس", "بطولة", "المواجهة", "Match", "Football", "Soccer"];
+            
+            let foundMatches = [];
+            
+            if (Array.isArray(data)) {
+                data.forEach(stream => {
+                    if (stream.epg_data && Array.isArray(stream.epg_data)) {
+                        stream.epg_data.forEach(epg => {
+                            const programTitle = (epg.title || "").toLowerCase();
+                            if (matchKeywords.some(keyword => programTitle.includes(keyword.toLowerCase()))) {
+                                const start = new Date(epg.start * 1000);
+                                const end = new Date(epg.end * 1000);
+                                const now = new Date();
+                                
+                                if (start.toDateString() === now.toDateString() && now >= start && now <= end) {
+                                    foundMatches.push({
+                                        stream_id: stream.id,
+                                        channel_name: stream.name,
+                                        program_title: epg.title,
+                                        start_time: start.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
+                                        end_time: end.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
+                                        stream_icon: stream.stream_icon
+                                    });
+                                }
+                            }
+                        });
+                    }
+                });
+            }
+
+            if (foundMatches.length > 0) {
+                foundMatches.forEach(match => {
+                    const matchEl = document.createElement('div');
+                    matchEl.className = 'match-item';
+                    
+                    matchEl.innerHTML = `
+                        <div class="match-header">
+                            <span>${match.start_time} - ${match.end_time}</span>
+                            <span>البث المباشر (الآن)</span>
+                        </div>
+                        <div class="match-info">
+                            <div class="match-teams">${cleanName(match.program_title)}</div>
+                            <div class="match-channel">${cleanName(match.channel_name)}</div>
+                        </div>
+                    `;
+                    matchEl.onclick = () => openPlayer(match.stream_id, 'm3u8', 'live');
+                    matchesDiv.appendChild(matchEl);
+                });
+            } else {
+                matchesDiv.innerHTML = '<div style="width:100%; margin-top:50px; color:#999;">لا توجد مباريات مباشرة متاحة حالياً.</div>';
+            }
+
+        } catch (error) {
+            console.error(error);
+            loadingDiv.style.display = 'none';
+            matchesDiv.innerHTML = '<p>خطأ في جلب بيانات المباريات</p>';
+        }
+    }
+    
+    // **تم تعديل هذه الدالة لتصبح فقط للعودة المنطقية في الواجهة بناءً على حالة التاريخ**
+    function goBackInView(state) {
+        
+        // 1. إذا كان المشغل مفتوحاً: إغلاقه
+        if (playerOverlay.style.display === 'flex') {
+            closePlayer(); 
+            // يتم الرجوع خطوة أخرى في التاريخ بواسطة Popstate handler
+            return;
+        } 
+        
+        // 2. إذا كنا في شريط البحث: إغلاقه
+        if (currentView === 'search') {
+            toggleSearch(false);
+            return;
+        }
+
+        // 3. إذا كنا في قائمة الحلقات: العودة لقائمة المحتوى (إذا كانت الحالة السابقة هي list)
+        if (currentView === 'episodes' && state && state.view === 'list') {
+            episodesDiv.style.display = 'none';
+            contentDiv.style.display = 'flex';
+            currentView = 'list';
+            titleDiv.textContent = lastCategoryName; 
+            
+            bottomNav.style.display = 'flex';
+            extraActions.classList.remove('hidden'); 
+            
+            scrollToTop(); 
+            return;
+        } 
+        
+        // 4. إذا كنا في قائمة المحتوى: العودة لقائمة الفئات (إذا كانت الحالة السابقة هي categories)
+        if (currentView === 'list' && state && state.view === 'categories') {
+            if (currentMode !== 'matches') { 
+                resetToCategories();
+            }
+            scrollToTop(); 
+            return;
+        }
+        
+        // 5. إذا كانت الحالة السابقة هي categories أو matches: لا تفعل شيئًا (في الحالة الأصلية)
+    }
+
+    // **تم تحديث هذه الدالة لكي لا تعتمد على الوسيط isUiClick**
+    function updateHistoryState(view, title, catId = null, streamId = null) {
+        const state = { 
+            view: view, 
+            mode: currentMode, 
+            catId: catId, 
+            catName: lastCategoryName,
+            streamId: streamId 
+        };
+        // نستخدم replaceState عند بدء التطبيق أو تبديل الوضع (live/movie/series)
+        // ونستخدم pushState عند التنقل إلى صفحة جديدة (قائمة/حلقات/مشغل)
+        if (view === 'categories' || view === 'matches') {
+            history.replaceState(state, title, `#${view}-${currentMode}`);
+        } else {
+            history.pushState(state, title, `#${view}-${currentMode}-${catId || streamId || ''}`);
+        }
+        
+        backBtn.style.display = (view !== 'categories' && view !== 'matches' && view !== 'main') ? 'block' : 'none'; 
+    }
+
+    function resetToCategories() {
+        closeNav(); 
+        
+        bottomNav.style.display = 'flex';
+        extraActions.classList.remove('hidden');
+        
+        categoriesDiv.style.display = 'flex';
+        contentDiv.style.display = 'none';
+        episodesDiv.style.display = 'none';
+        matchesDiv.style.display = 'none'; 
+        backBtn.style.display = 'none';
+        currentView = 'categories';
+        
+        titleDiv.textContent = 'RAYAN TV PRO';
+    }
+
+    async function fetchCategories() {
+        if (currentMode === 'matches') return; 
+
+        loadingDiv.style.display = 'block';
+        categoriesDiv.innerHTML = '';
+        
+        let actionCat, actionStream;
+        if (currentMode === 'live') { actionCat = 'get_live_categories'; actionStream = 'get_live_streams'; } 
+        else if (currentMode === 'movie') { actionCat = 'get_vod_categories'; actionStream = 'get_vod_streams'; } 
+        else if (currentMode === 'series') { actionCat = 'get_series_categories'; actionStream = 'get_series'; }
+
+        try {
+            let categoriesData;
+            
+            if (!isDataLoaded[currentMode]) {
+                loadingDiv.textContent = "جاري تحديث البيانات...";
+                const [catsRes, streamsRes] = await Promise.all([
+                    fetch(`${API_URL}/player_api.php?username=${USERNAME}&password=${PASSWORD}&action=${actionCat}`),
+                    fetch(`${API_URL}/player_api.php?username=${USERNAME}&password=${PASSWORD}&action=${actionStream}`)
+                ]);
+                
+                categoriesData = await catsRes.json();
+                const allData = await streamsRes.json();
+
+                if (Array.isArray(allData)) {
+                    allDataCache[currentMode] = allData;
+                    let tempCounts = {};
+                    allData.forEach(item => {
+                        const catId = item.category_id;
+                        if (tempCounts[catId]) tempCounts[catId]++;
+                        else tempCounts[catId] = 1;
+                    });
+                    categoryCounts[currentMode] = tempCounts;
+                }
+                isDataLoaded[currentMode] = true;
+                
+                updateCountsInNav(); 
+
+            } else {
+                const response = await fetch(`${API_URL}/player_api.php?username=${USERNAME}&password=${PASSWORD}&action=${actionCat}`);
+                categoriesData = await response.json();
+            }
+
+            loadingDiv.style.display = 'none';
+
+            if (Array.isArray(categoriesData)) {
+                categoriesData.forEach(cat => {
+                    if (cat.category_id === "1") return; 
+                    const count = categoryCounts[currentMode][cat.category_id] || 0;
+                    const displayName = cleanName(cat.category_name);
+
+                    const btn = document.createElement('div');
+                    btn.className = 'category-item';
+                    btn.innerHTML = `
+                        <div class="cat-info">
+                            <span>${displayName}</span>
+                            <span class="cat-count">${count}</span>
+                        </div>
+                    `;
+                    btn.onclick = () => fetchContent(cat.category_id, displayName);
+                    categoriesDiv.appendChild(btn);
+                });
+            }
+        } catch (error) {
+            console.error(error);
+            loadingDiv.style.display = 'none';
+            categoriesDiv.innerHTML = '<p>خطأ في الاتصال</p>';
+        }
+    }
+
+    function fetchContent(catId, catName) {
+        categoriesDiv.style.display = 'none';
+        contentDiv.style.display = 'flex';
+        matchesDiv.style.display = 'none'; 
+        contentDiv.innerHTML = '';
+        
+        currentView = 'list';
+        titleDiv.textContent = catName;
+        lastCategoryName = catName; 
+        backBtn.style.display = 'block';
+        
+        bottomNav.style.display = 'none';
+        extraActions.classList.add('hidden');
+        closeNav(); 
+
+        updateHistoryState('list', catName, catId);
+        scrollToTop(); // **التعديل هنا:** التمرير للأعلى عند عرض المحتوى
+        
+        const allItems = allDataCache[currentMode];
+        if (allItems && allItems.length > 0) {
+            const filteredItems = allItems.filter(item => item.category_id == catId);
+            if (filteredItems.length > 0) {
+                filteredItems.forEach(item => createContentItem(item));
+            } else {
+                contentDiv.innerHTML = '<p>لا يوجد محتوى</p>';
+            }
+        } else {
+            contentDiv.innerHTML = '<p>جاري إعادة التحميل...</p>';
+            isDataLoaded[currentMode] = false;
+            fetchCategories(); 
+        }
+    }
+
+    async function fetchSeriesEpisodes(seriesId, seriesName) {
+        contentDiv.style.display = 'none';
+        episodesDiv.style.display = 'flex';
+        episodesDiv.innerHTML = '';
+        loadingDiv.style.display = 'block';
+        loadingDiv.textContent = "جلب الحلقات...";
+        
+        currentView = 'episodes';
+        titleDiv.textContent = cleanName(seriesName);
+        backBtn.style.display = 'block'; 
+        
+        bottomNav.style.display = 'none';
+        extraActions.classList.add('hidden');
+        closeNav(); 
+        
+        updateHistoryState('episodes', seriesName, null, seriesId);
+        scrollToTop(); // **التعديل هنا:** التمرير للأعلى عند عرض الحلقات
+        
+        try {
+            const url = `${API_URL}/player_api.php?username=${USERNAME}&password=${PASSWORD}&action=get_series_info&series_id=${seriesId}`;
+            const response = await fetch(url);
+            const data = await response.json();
+            loadingDiv.style.display = 'none';
+
+            const episodesData = data.episodes;
+            
+            if (episodesData && Object.keys(episodesData).length > 0) {
+                for (const seasonNum in episodesData) {
+                    const seasonHeader = document.createElement('div');
+                    seasonHeader.className = 'season-header';
+                    seasonHeader.textContent = `الموسم ${seasonNum}`;
+                    episodesDiv.appendChild(seasonHeader);
+
+                    episodesData[seasonNum].forEach(ep => {
+                        const epDiv = document.createElement('div');
+                        epDiv.className = 'episode-item';
+                        
+                        let epTitle = cleanName(ep.title);
+                        if(epTitle.length < 2) epTitle = `الحلقة ${ep.episode_num}`;
+
+                        epDiv.innerHTML = `
+                            <div class="play-icon"></div>
+                            <div class="episode-info">
+                                <div class="episode-title">${epTitle}</div>
+                                <div class="episode-meta">حلقة ${ep.episode_num} • ${ep.container_extension}</div>
+                            </div>
+                        `;
+                        epDiv.onclick = () => openPlayer(ep.id, ep.container_extension, 'series_episode');
+                        episodesDiv.appendChild(epDiv);
+                    });
+                }
+            } else {
+                episodesDiv.innerHTML = '<p style="margin-top:20px;">لا توجد حلقات متاحة</p>';
+            }
+
+        } catch (error) {
+            console.error(error);
+            loadingDiv.style.display = 'none';
+            episodesDiv.innerHTML = '<p>خطأ في جلب البيانات</p>';
+        }
+    }
+
+    // --- وظائف ملء الشاشة (Fullscreen Utilities) ---
+
+    function enterFullscreen(element) {
+        if (element.requestFullscreen) {
+            element.requestFullscreen();
+        } else if (element.webkitRequestFullscreen) { 
+            element.webkitRequestFullscreen();
+        } else if (element.msRequestFullscreen) { 
+            element.msRequestFullscreen();
+        } else if (element.mozRequestFullScreen) { 
+            element.mozRequestFullScreen();
+        }
+    }
+
+    function exitFullscreen() {
+        if (document.exitFullscreen) {
+            document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) { 
+            document.webkitExitFullscreen();
+        } else if (document.msExitFullscreen) { 
+            document.msExitFullscreen();
+        } else if (document.mozCancelFullScreen) { 
+            document.mozCancelFullScreen();
+        }
+    }
+    
+    // --- دوال التحكم الجديدة ---
+
+    function togglePlayPause() {
+        if (videoPlayer.paused) {
+            videoPlayer.play();
+            playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            if (controlsTimeout) clearTimeout(controlsTimeout); // 🌟 مسح المؤقت عند التشغيل 🌟
+            controlsTimeout = setTimeout(hideControls, 5000); // 🌟 تعيين مؤقت جديد 🌟
+        } else {
+            videoPlayer.pause();
+            playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+            if (controlsTimeout) clearTimeout(controlsTimeout); // 🌟 مسح المؤقت عند الإيقاف 🌟
+            controlsTimeout = null; 
+            showControls(); // 🌟 إظهار عناصر التحكم عند الإيقاف المؤقت 🌟
+        }
+    }
+    
+    function setVolume(value) {
+        videoPlayer.volume = value / 100;
+        showControls(); // 🌟 إظهار عناصر التحكم عند التفاعل معها 🌟
+    }
+    
+    function setBrightness(value) {
+        videoPlayer.style.filter = `brightness(${value / 100 * 2})`; 
+        showControls(); // 🌟 إظهار عناصر التحكم عند التفاعل معها 🌟
+    }
+
+    // 🔔 وظيفة الانتقال للقناة التالية 🔔
+    function nextChannel() {
+        showControls(); // 🌟 إظهار عناصر التحكم عند التفاعل معها 🌟
+        const liveChannels = allDataCache.live;
+        if (!liveChannels || liveChannels.length === 0 || currentStreamId === null) return;
+
+        let currentIndex = liveChannels.findIndex(ch => ch.stream_id == currentStreamId);
+        
+        let nextIndex = (currentIndex + 1) % liveChannels.length;
+        let nextChannel = liveChannels[nextIndex];
+        
+        // إعادة فتح المشغل بالقناة الجديدة
+        openPlayer(nextChannel.stream_id, 'm3u8', 'live');
+    }
+    
+    // 🔔 وظيفة الانتقال للقناة السابقة 🔔
+    function prevChannel() {
+        showControls(); // 🌟 إظهار عناصر التحكم عند التفاعل معها 🌟
+        const liveChannels = allDataCache.live;
+        if (!liveChannels || liveChannels.length === 0 || currentStreamId === null) return;
+
+        let currentIndex = liveChannels.findIndex(ch => ch.stream_id == currentStreamId);
+        
+        let prevIndex = (currentIndex - 1 + liveChannels.length) % liveChannels.length;
+        let prevChannel = liveChannels[prevIndex];
+
+        // إعادة فتح المشغل بالقناة الجديدة
+        openPlayer(prevChannel.stream_id, 'm3u8', 'live');
+    }
+
+
+    // --- المشغل المحدث: دعم HLS.js وملء الشاشة ---
+    function openPlayer(streamId, extension, forcedMode = null) {
+        let streamUrl;
+        const mode = forcedMode || currentMode;
+        currentStreamId = streamId; 
+        
+        // **التعديل هنا:** إضافة خطوة في تاريخ المتصفح قبل فتح المشغل
+        updateHistoryState('player', 'Playing', null, streamId);
+        
+        // بناء الرابط
+        if (mode === 'live') {
+            streamUrl = `${API_URL}/live/${USERNAME}/${PASSWORD}/${streamId}.m3u8`;
+        } else if (mode === 'movie') {
+            streamUrl = `${API_URL}/movie/${USERNAME}/${PASSWORD}/${streamId}.${extension || 'mp4'}`;
+        } else if (mode === 'series' || mode === 'series_episode') {
+            streamUrl = `${API_URL}/series/${USERNAME}/${PASSWORD}/${streamId}.${extension || 'mp4'}`;
+        } else {
+             console.error("Unknown stream mode:", mode);
+             return;
+        }
+
+        playerOverlay.style.display = 'flex';
+        
+        bottomNav.style.display = 'none';
+        extraActions.classList.add('hidden');
+        closeNav(); 
+
+        // 1. تدمير المشغل القديم
+        if (hls) {
+            hls.destroy();
+            hls = null;
+        }
+        videoPlayer.src = ""; 
+        
+        // 🌟 تعيين حالة المشغل الافتراضية 🌟
+        videoPlayer.volume = volumeSlider.value / 100;
+        videoPlayer.style.filter = `brightness(${brightnessSlider.value / 100 * 2})`;
+        playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+        
+        // 🌟 تحديث معلومات القناة/المحتوى في التذييل 🌟
+        let itemDetails = null;
+        let posterUrl = DEFAULT_POSTER_IMAGE; // **تحديث الصورة المصغرة**
+        
+        if (mode === 'live' || mode === 'movie') {
+             itemDetails = allDataCache[mode].find(item => item.stream_id == streamId);
+             if (itemDetails) {
+                 posterUrl = itemDetails.stream_icon || itemDetails.cover || posterUrl;
+             }
+        } else if (mode === 'series_episode') {
+             // عند تشغيل حلقة، نحتاج إلى جلب تفاصيل المسلسل لعرض الغلاف/البوستر
+             const historyState = history.state;
+             if(historyState && historyState.view === 'episodes' && historyState.streamId) {
+                const seriesDetails = allDataCache['series'].find(item => item.series_id == historyState.streamId);
+                if (seriesDetails) {
+                    posterUrl = seriesDetails.cover || posterUrl;
+                }
+                channelNameEl.textContent = historyState.catName;
+             } else {
+                 channelNameEl.textContent = "حلقة مسلسل";
+             }
+        }
+
+        if (itemDetails) {
+            channelNameEl.textContent = cleanName(itemDetails.name);
+            channelLogo.src = itemDetails.stream_icon || itemDetails.cover || DEFAULT_POSTER_IMAGE; 
+        } else if (mode !== 'series_episode') {
+             channelNameEl.textContent = "القناة/المحتوى غير معروف";
+             channelLogo.src = DEFAULT_POSTER_IMAGE;
+        }
+        
+        // **2. التعديل في JavaScript: تعيين الصورة المصغرة**
+        videoPlayer.poster = posterUrl;
+        
+        // إظهار وإخفاء مؤشر LIVE حسب نوع المحتوى
+        const liveIndicator = document.querySelector('.live-indicator');
+        if (mode === 'live' || mode === 'matches') { // 🌟تعديل: إضافة matches🌟
+             liveIndicator.style.display = 'inline-block';
+             // إخفاء الـ playback time لأنه بث مباشر
+             playbackTimeEl.style.display = 'none';
+             streamResolutionEl.textContent = '';
+        } else {
+             liveIndicator.style.display = 'none';
+             playbackTimeEl.style.display = 'inline-block';
+             streamResolutionEl.textContent = 'FHD';
+        }
+
+
+        // 2. التحقق من نوع البث (HLS)
+        if (streamUrl.endsWith('.m3u8') && Hls.isSupported()) {
+            hls = new Hls();
+            hls.loadSource(streamUrl);
+            hls.attachMedia(videoPlayer);
+            
+            hls.on(Hls.Events.MANIFEST_PARSED, () => {
+                videoPlayer.play().catch(e => console.error("Autoplay prevented:", e));
+            });
+            
+            hls.on(Hls.Events.ERROR, (event, data) => {
+                console.error("HLS error:", data.type, data.details);
+                if (data.fatal) {
+                   if (hls) hls.destroy();
+                   hls = null;
+                   videoPlayer.src = streamUrl; 
+                   videoPlayer.play().catch(e => console.error("Autoplay prevented (fallback):", e));
+                }
+            });
+        } else {
+            // 3. للملفات MP4/MOV أو عدم دعم HLS
+            videoPlayer.src = streamUrl;
+            videoPlayer.play().catch(e => console.error("Autoplay prevented:", e));
+        }
+        
+        // محاولة الدخول في ملء الشاشة
+        videoPlayer.addEventListener('play', function attemptFullscreen() {
+            enterFullscreen(playerOverlay);
+            videoPlayer.removeEventListener('play', attemptFullscreen);
+            
+            // 🌟 إظهار عناصر التحكم وتعيين مؤقت الإخفاء 🌟
+            showControls();
+        });
+    }
+
+    // **تم تحديث هذه الدالة لكي لا تعيد history.back()، بل فقط تغلق الـ UI**
+    function closePlayer() {
+        playerOverlay.style.display = 'none';
+        videoPlayer.pause();
+        videoPlayer.src = "";
+        // **3. التعديل في JavaScript: حذف الصورة المصغرة عند الإغلاق**
+        videoPlayer.removeAttribute('poster'); 
+        
+        if (hls) {
+            hls.destroy();
+            hls = null;
+        }
+        currentStreamId = null; 
+        
+        exitFullscreen(); 
+        
+        bottomNav.style.display = 'flex';
+        extraActions.classList.remove('hidden');
+        
+        // 🌟 مسح مؤقت الإخفاء 🌟
+        if (controlsTimeout) clearTimeout(controlsTimeout);
+        controlsTimeout = null;
+    }
+    
+    // **التعديل الأساسي:** معالج حدث popstate للتعامل مع زر الرجوع في الهاتف/المتصفح
+    window.addEventListener('popstate', (event) => {
+        // 1. إذا كان المشغل مفتوحاً عند ضغط زر الرجوع (Popstate): إغلاقه
+        if (playerOverlay.style.display === 'flex') {
+            closePlayer();
+        } else {
+            // 2. إذا لم يكن المشغل مفتوحاً، استخدم حالة التاريخ الجديدة لتحديث الـ UI
+            if (event.state) {
+                 updateViewFromHistory(event.state);
+            } else {
+                 // إذا لم تكن هناك حالة مسجلة (مثلاً عند العودة إلى الجذر)، أعد التحميل أو ارجع للوضع الافتراضي
+                 switchMode('live');
+            }
+        }
+    });
+
+    // بدء التشغيل
+    window.onload = function() {
+        applySavedMode(); 
+        fetchUserInfo(); // 🔔 جلب وعرض تاريخ الانتهاء عند التحميل 🔔
+        
+        // **التعديل هنا:** التأكد من وضع حالة أولية صحيحة
+        history.replaceState({ view: 'categories', mode: 'live', catId: null, catName: null, streamId: null }, 'RAYAN TV PRO', '#categories-live');
+        switchMode('live');
+    };
+
+    function updateViewFromHistory(state) {
+        currentMode = state.mode;
+        currentView = state.view;
+        lastCategoryName = state.catName || '';
+        
+        // تحديث شريط التنقل السفلي
+        document.querySelectorAll('.bottom-nav-item').forEach(el => el.classList.remove('active'));
+        const navEl = document.getElementById(`nav-${currentMode}`);
+        if(navEl) navEl.classList.add('active');
+
+        if (state.view === 'categories') {
+             resetToCategories();
+             fetchCategories();
+        } else if (state.view === 'matches') { 
+             showTodayMatchesView(); 
+        } else if (state.view === 'search') {
+             toggleSearch(true);
+             contentDiv.innerHTML = '<p style="width:100%; margin-top:20px; color:#999;">اكتب للبحث...</p>';
+        } else if (state.view === 'list') {
+             // يجب التأكد من تحميل الفئات أولاً للحصول على البيانات في allDataCache
+             if (!isDataLoaded[currentMode]) {
+                 switchMode(currentMode); // أعد التحميل إلى وضع الفئات إذا لم تكن البيانات محملة
+                 return;
+             }
+             fetchContent(state.catId, state.catName);
+        } else if (state.view === 'episodes') {
+             fetchSeriesEpisodes(state.streamId, state.catName);
+        } else if (state.view === 'player') {
+             // في حالة المشغل، إذا كانت Popstate ستحاول العودة خطوة إضافية، يجب تجاهلها هنا لأن closePlayer قد أغلقت المشغل
+        }
+    }
+</script>
+<script type="text/javascript" charset="utf-8">
+    // JavaScript for the sidebar
+    function openNav() {
+        document.getElementById("mySidebar").style.width = "250px";
+        document.getElementById("myOverlay").style.display = "block";
+    }
+
+    function closeNav() {
+        document.getElementById("mySidebar").style.width = "0";
+        document.getElementById("myOverlay").style.display = "none";
+    }
+</script>
+<script type="text/javascript" charset="utf-8">
+    const shareButton = document.getElementById('shareButton');
+
+    if (navigator.share) {
+        shareButton.addEventListener('click', async () => {
+            try {
+                await navigator.share({
+                    title: 'شارك هذه الصفحة', 
+                    text: 'تعرف على محتوى رائع هنا!',
+                    url: window.location.href, 
+                });
+            } catch (error) {
+                console.error('حدث خطأ أثناء المشاركة:', error);
+            }
+        });
+    } else {
+        shareButton.disabled = true;
+        shareButton.querySelector('h3').textContent ='Share Apps';
+    }
+
+    if ("Notification" in window) {
+        if (Notification.permission === "default") {
+            document.addEventListener("DOMContentLoaded", () => {
+                Notification.requestPermission().then(permission => {
+                    if (permission === "granted") {
+                        new Notification("شكرًا للسماح!", {
+                            body: "سوف نرسل لك الإشعارات عند الحاجة.",
+                            icon: "https://via.placeholder.com/100", 
+                        });
+                    }
+                });
+            });
+        }
+    }
+</script>
+</body>
+</html>
